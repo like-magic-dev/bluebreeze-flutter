@@ -210,11 +210,12 @@ class BluebreezePlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 reportAuthorizationStatus(manager.authorizationStatus.value)
                 reportScanEnabled(manager.scanEnabled.value)
                 reportDevices(manager.devices.value)
-                result.success(
-                    mapOf(
-                        "supportsExtended" to manager.supportsExtended
-                    )
-                )
+                result.success(null)
+                return
+            }
+
+            "supportsExtended" -> {
+                result.success(manager.supportsExtended)
                 return
             }
 

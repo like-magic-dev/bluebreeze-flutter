@@ -21,6 +21,7 @@ class ScanWidget extends StatefulWidget {
 
 class ScanWidgetState extends State<ScanWidget> {
   final Map<String, BBScanResult> _scanResults = {};
+  late final Future<bool> _supportsExtended = widget.manager.supportsExtended;
 
   @override
   Widget build(BuildContext context) {
@@ -29,15 +30,17 @@ class ScanWidgetState extends State<ScanWidget> {
         title: Column(
           children: [
             const Text('BLE Scan'),
-            widget.manager.supportsExtended
-                ? const Text(
-                    'Extended scan',
-                    style: TextStyle(fontSize: 12),
-                  )
-                : const Text(
-                    'Legacy scan',
-                    style: TextStyle(fontSize: 12),
-                  ),
+            FutureBuilder(
+              future: _supportsExtended,
+              builder: (builderContext, snapshot) => Text(
+                switch (snapshot.data) {
+                  true => 'Extended scan',
+                  false => 'Legacy scan',
+                  null => 'Waiting for Bluetooth',
+                },
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
           ],
         ),
         actions: [
