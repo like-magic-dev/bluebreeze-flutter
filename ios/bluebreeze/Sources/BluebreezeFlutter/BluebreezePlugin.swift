@@ -143,9 +143,10 @@ public class BluebreezePlugin: NSObject, FlutterPlugin {
             reportAuthorizationStatus(manager.authorizationStatus.value)
             reportScanEnabled(manager.scanEnabled.value)
             reportDevices(manager.devices.value)
-            result([
-                "supportsExtended": manager.supportsExtended
-            ])
+            result([:])
+
+        case "supportsExtended":
+            result(manager.supportsExtended)
 
         case "authorizationRequest":
             manager.authorizationRequest()

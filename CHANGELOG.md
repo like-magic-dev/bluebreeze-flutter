@@ -1,3 +1,18 @@
+# Unreleased
+
+**Breaking changes**
+
+- `BBManager.supportsExtended` is now a `Future<bool>` that asks the adapter on every call. It
+  used to be read once, when the plugin started, and kept, but neither platform reports
+  extended support before Bluetooth is powered on: an app started with Bluetooth off got
+  `false` until it restarted, and on iOS so did an app started before the user allowed
+  Bluetooth. Read it again once `BBManager.state` reaches `BBState.poweredOn`.
+
+**Fixes**
+
+- Android: take the native BlueBreeze 1.1.1, which scans for extended advertisements when
+  Bluetooth was off when the app started.
+
 # 1.1.0
 
 **Breaking changes**

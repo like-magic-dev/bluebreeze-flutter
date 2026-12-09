@@ -56,8 +56,9 @@ class BBManager {
   // Capabilities
 
   /// Whether this device's Bluetooth adapter supports extended LE advertising (larger/longer
-  /// advertisements, secondary advertising channels).
-  bool get supportsExtended => BlueBreezePlatform.instance.supportsExtended;
+  /// advertisements, secondary advertising channels). Asks the adapter on every call, and is
+  /// only reliable while [state] is [BBState.poweredOn]: before that it can be `false`.
+  Future<bool> get supportsExtended => BlueBreezePlatform.instance.supportsExtended;
 
   // Scan
 

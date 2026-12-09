@@ -55,7 +55,7 @@ abstract class BlueBreezePlatform extends PlatformInterface {
 
   // Capabilities
 
-  bool get supportsExtended;
+  Future<bool> get supportsExtended;
 
   // Scan
 
