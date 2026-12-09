@@ -3,12 +3,9 @@ Update the version number in pubspec.yaml.
 
 This script updates pubspec.yaml's top-level "version" field, the single source of truth for
 this package's own release version -- separate from android/build.gradle's and
-ios/bluebreeze.podspec's/ios/bluebreeze/Package.swift's BlueBreeze *dependency* version pins,
-which track the native bluebreeze-android/bluebreeze-ios SDKs' own releases and are bumped
-independently of this package's version.
-
-ios/bluebreeze.podspec reads pubspec.yaml's version directly at pod-install time (see its
-`YAML.load_file` line), so it never needs a separate update here.
+ios/bluebreeze/Package.swift's BlueBreeze *dependency* version pins, which track the native
+bluebreeze-android/bluebreeze-ios SDKs' own releases and are bumped independently of this
+package's version.
 
 Usage:
     python bump_version.py <version>
