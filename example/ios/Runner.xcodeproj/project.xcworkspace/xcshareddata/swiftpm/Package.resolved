@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/like-magic-dev/bluebreeze-ios",
       "state" : {
-        "revision" : "e4f86427ffd3ddcd74dbfa02da7d5837515954d9",
-        "version" : "1.1.0"
+        "revision" : "92ced4f1cf8b2fe3cc1a5a0614e62e9f4147bc91",
+        "version" : "1.1.1"
       }
     }
   ],
