@@ -2,12 +2,11 @@
 
 **Breaking changes**
 
-- `BBManager.supportsExtended` is now a `Future<bool>`. It waits until Bluetooth is powered on,
-  then asks the adapter, and stays pending while Bluetooth is off or unauthorized. On a device
-  without Bluetooth LE it completes with `false` at once. It used to be read once, when the
-  plugin started, and kept, but neither platform reports extended support before Bluetooth is
-  powered on: an app started with Bluetooth off got `false` until it restarted, and on iOS so
-  did an app started before the user allowed Bluetooth.
+- `BBManager.supportsExtended` is now a `Future<bool>` that asks the adapter on every call. It
+  used to be read once, when the plugin started, and kept, but neither platform reports
+  extended support before Bluetooth is powered on: an app started with Bluetooth off got
+  `false` until it restarted, and on iOS so did an app started before the user allowed
+  Bluetooth. Read it again once `BBManager.state` reaches `BBState.poweredOn`.
 
 **Fixes**
 

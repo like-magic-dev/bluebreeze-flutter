@@ -36,7 +36,7 @@ class ScanWidgetState extends State<ScanWidget> {
                 switch (snapshot.data) {
                   true => 'Extended scan',
                   false => 'Legacy scan',
-                  null => 'Waiting for Bluetooth',
+                  null => 'Checking scan mode',
                 },
                 style: const TextStyle(fontSize: 12),
               ),

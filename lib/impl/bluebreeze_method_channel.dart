@@ -58,13 +58,11 @@ class MethodChannelBlueBreeze extends BlueBreezePlatform {
 
   MethodChannelBlueBreeze() {
     methodChannel.setMethodCallHandler(methodCallHandler);
-    methodChannel
-        .invokeMethod('initialize')
-        .catchError((Object error) {
-          if (kDebugMode) {
-            print('Failed to initialize BlueBreeze: $error');
-          }
-        });
+    methodChannel.invokeMethod('initialize').catchError((Object error) {
+      if (kDebugMode) {
+        print('Failed to initialize BlueBreeze: $error');
+      }
+    });
   }
 
   Future<dynamic> methodCallHandler(MethodCall methodCall) async {
@@ -210,13 +208,8 @@ class MethodChannelBlueBreeze extends BlueBreezePlatform {
 
   @override
   Future<bool> get supportsExtended async {
-    final state = await _stateStreamController.values.firstWhere(
-      (state) => state == BBState.poweredOn || state == BBState.unsupported,
-    );
-    if (state == BBState.unsupported) {
-      return false;
-    }
-    return await methodChannel.invokeMethod<bool>('supportsExtended') ?? false;
+    final result = await methodChannel.invokeMethod<bool>('supportsExtended');
+    return result ?? false;
   }
 
   // Scan
